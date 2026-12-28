@@ -1,0 +1,23 @@
+[package]
+name = "netcat"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "A Rust port of Apple's netcat (nc), itself derived from OpenBSD nc"
+license = "BSD-3-Clause AND BSD-2-Clause AND BSD-4-Clause-UC AND MIT"
+publish = false
+
+[[bin]]
+name = "nc"
+path = "src/main.rs"
+
+[dependencies]
+libc = "0.2"
+
+[lints.clippy]
+# Every unsafe block must explain why it is sound.
+undocumented_unsafe_blocks = "deny"
+
+[profile.release]
+lto = true
+codegen-units = 1

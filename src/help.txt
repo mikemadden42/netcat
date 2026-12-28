@@ -1,0 +1,68 @@
+	Command Summary:
+	-4                            Use IPv4
+	-6                            Use IPv6
+	-A                            Set SO_RECV_ANYIF on socket
+	--apple-recv-anyif
+	-a                            Set SO_AWDL_UNRESTRICTED on socket
+	--apple-awdl-unres
+	-b ifbound                    Bind socket to interface
+	--apple-boundif ifbound
+	-C                            Don't use cellular connection
+	-c                            Send CRLF as line-ending
+	--apple-no-cellular
+	-D                            Enable the debug socket option
+	-d                            Detach from stdin
+	-E                            Don't use expensive interfaces
+	--apple-no-expensive
+	-F                            Do not use flow advisory (flow adv enabled by default)
+	--apple-no-flowadv
+	-G conntimo                   Connection timeout in seconds
+	--apple-tcp-timeout conntimo
+	-H keepidle                   Initial idle timeout in seconds
+	--apple-tcp-keepalive keepidle
+	-h                            This help text
+	-I keepintvl                  Interval for repeating idle timeouts in seconds
+	--apple-tcp-keepintvl keepintvl
+	-i secs                       Delay interval for lines sent, ports scanned
+	-J keepcnt                    Number of times to repeat idle timeout
+	--apple-tcp-keepcnt keepcnt
+	-K tclass                     Specify traffic class
+	--apple-tclass tclass
+	-k                            Keep inbound sockets open for multiple connects
+	-L num_probes                 Number of probes to send before generating a read timeout event
+	--tcp-adp-rtimo num_probes
+	-l                            Listen mode, for inbound connects
+	-m                            Set SO_INTCOPROC_ALLOW on socket
+	--apple-intcoproc-allow
+	-N num_probes                 Number of probes to send before generating a write timeout event
+	--apple-tcp-adp-wtimo num_probes
+	-o                            Issue socket options after connect/bind
+	-n                            Suppress name/port resolutions
+	--setsockopt-later
+	-O                            Use old-style connect instead of connectx
+	--apple-no-connectx
+	--apple-delegate-pid pid      Set socket as delegate using pid
+	-p port                       Specify local port for remote connects (cannot use with -l)
+	-r                            Randomize remote ports
+	-s addr                       Local source address
+	-t                            Answer TELNET negotiation
+	-U                            Use UNIX domain socket
+	-u                            UDP mode
+	-v                            Verbose
+	-w secs                       Timeout for connects and final net reads
+	-X proto                      Proxy protocol: "4", "5" (SOCKS) or "connect"
+	-x addr[:port]                Specify proxy address and port
+	-z                            Zero-I/O mode [used for scanning]
+	--apple-delegate-uuid uuid    Set socket as delegate using uuid
+	--apple-ecn mode              Set the ECN mode
+	--apple-ext-bk-idle           Extended background idle time
+	--apple-kao                   Set keep alive offload
+	--apple-netsvctype            Set the network service type
+	--apple-nowakefromsleep n     No wake from sleep (when n >= 2 generate KEV_SOCKET_CLOSED)
+	--apple-notify-ack            Receive events when data gets acknowledged
+	--apple-sockev                Receive and print socket events
+	--apple-tos tos               Set the IP_TOS or IPV6_TCLASS option
+	--apple-tos-cmsg              Set the IP_TOS or IPV6_TCLASS option via cmsg
+	--apple-no-reuseport          Do not use the SO_REUSPORT socket option
+	--apple-tcp-maxseg mss        Set the TCP_MAXSEG option
+Port numbers can be individual or ranges: lo-hi [inclusive]
