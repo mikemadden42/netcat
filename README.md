@@ -22,9 +22,9 @@ like the system binary.
 `tests/compat.rs` compares diagnostics and scan output against the system
 `/usr/bin/nc` (skipped if it's missing, but required when `CI` is set) and
 exercises TCP, UDP, unix sockets, telnet, timeouts and SOCKS/HTTP proxies over
-loopback. CI (`.github/workflows/ci.yml`) runs fmt, clippy with `-Dwarnings`, the
-tests on Intel and Apple Silicon macOS, and the tests on the minimum supported
-Rust (1.88).
+loopback. CI (`.github/workflows/ci.yml`) runs fmt (on Linux), plus clippy with
+`-Dwarnings`, the tests on Intel and Apple Silicon macOS, and the tests on the
+minimum supported Rust (1.88), using two macOS runners per change.
 
 ## Compatibility
 
