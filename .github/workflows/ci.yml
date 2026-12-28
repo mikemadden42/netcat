@@ -1,0 +1,52 @@
+name: CI
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+# nc is macOS-only (connectx, kqueue socket events, private XNU socket
+# options); the crate refuses to compile elsewhere, so every job runs on macOS.
+
+jobs:
+  lint:
+    name: Format and clippy
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install toolchain
+        run: rustup toolchain install stable --profile minimal --component rustfmt,clippy
+      - name: Check formatting
+        run: cargo +stable fmt --all -- --check
+      - name: Clippy
+        run: cargo +stable clippy --all-targets --all-features -- -Dwarnings -Adeprecated
+
+  test:
+    name: Test ${{ matrix.target }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15-intel
+            target: x86_64-apple-darwin
+          - runner: macos-15
+            target: aarch64-apple-darwin
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      # tests/compat.rs compares diagnostics against the runner's /usr/bin/nc
+      # and requires it when CI is set.
+      - name: Run tests
+        run: |
+          rustup toolchain install stable --profile minimal
+          cargo +stable test --locked --target ${{ matrix.target }}
+
+  msrv:
+    name: Test on minimum supported Rust (1.88)
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run tests
+        run: |
+          rustup toolchain install 1.88 --profile minimal
+          cargo +1.88 test --locked
